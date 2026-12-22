@@ -526,6 +526,91 @@
       text-decoration: line-through;
     }
 
+    .hotel-group {
+      margin-bottom: 18px;
+    }
+
+    .hotel-group-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hotel-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 720px) {
+      .hotel-grid { grid-template-columns: 1fr; }
+    }
+
+    .hotel-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      border-left: 4px solid var(--border);
+    }
+
+    .hotel-card.hk { border-left-color: var(--hk); }
+    .hotel-card.tyo { border-left-color: var(--tyo); }
+    .hotel-card.spk { border-left-color: var(--spk); }
+
+    .hotel-tier {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .hotel-name {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .hotel-area {
+      font-size: 0.8rem;
+      color: var(--text-subtle);
+      margin-bottom: 6px;
+    }
+
+    .hotel-desc {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .hotel-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .hotel-price {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
     .hidden { display: none !important; }
 
     .footer {
@@ -560,6 +645,7 @@
       <button class="tab-btn" data-tab="hk">🇭🇰 ฮ่องกง</button>
       <button class="tab-btn" data-tab="tyo">🗼 โตเกียว</button>
       <button class="tab-btn" data-tab="spk">❄️ ซัปโปโร</button>
+      <button class="tab-btn" data-tab="hotels">🏨 โรงแรมแนะนำ</button>
       <button class="tab-btn" data-tab="info">✈️ เที่ยวบิน & เช็กลิสต์</button>
     </nav>
 
@@ -883,6 +969,145 @@
           <div class="slot"><div class="slot-label">เดินทาง</div><div class="slot-content">นั่ง <strong>JR Rapid Airport</strong> ไปสนามบินนิวชิโตเสะ (33–39 นาที) <em>ควรออกจากเมืองเร็วกว่าปกติ 30–45 นาทีเผื่อหิมะตก</em></div></div>
         </div>
       </article>
+    </section>
+
+    <!-- HOTELS -->
+    <section data-city="hotels">
+      <h2 class="section-title"><span class="section-dot dot-dark"></span>โรงแรมแนะนำแต่ละเมือง (เลือกตามทำเลเดินทางง่าย)</h2>
+
+      <div class="hotel-group">
+        <div class="hotel-group-title">🇭🇰 ฮ่องกง (26 – 29 ธ.ค. · 3 คืน) — แนะนำโซน TST / Jordan</div>
+        <div class="hotel-grid">
+          <div class="hotel-card hk">
+            <div>
+              <span class="hotel-tier">ประหยัด–กลาง</span>
+              <div class="hotel-name">B P International</div>
+              <div class="hotel-area">📍 Jordan / Tsim Sha Tsui</div>
+              <div class="hotel-desc">ใกล้ป้ายรถบัสสนามบิน A21 และ MTR Jordan เดินไป Avenue of Stars ได้ ห้องกว้างกว่าค่าเฉลี่ยฮ่องกง</div>
+            </div>
+            <div class="hotel-foot">
+              <span class="hotel-price">~3,800–5,500 บ./คืน</span>
+              <a class="food-chip" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=B+P+International+Hong+Kong">Maps ↗</a>
+            </div>
+          </div>
+
+          <div class="hotel-card hk">
+            <div>
+              <span class="hotel-tier">กลาง–คุ้มค่า</span>
+              <div class="hotel-name">The Kowloon Hotel</div>
+              <div class="hotel-area">📍 Tsim Sha Tsui</div>
+              <div class="hotel-desc">ทำเลทองติดทางออก MTR Tsim Sha Tsui เดินไปท่าเรือ Star Ferry และจุดชมไฟริมอ่าวได้ในไม่กี่นาที</div>
+            </div>
+            <div class="hotel-foot">
+              <span class="hotel-price">~5,500–8,000 บ./คืน</span>
+              <a class="food-chip" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=The+Kowloon+Hotel+Hong+Kong">Maps ↗</a>
+            </div>
+          </div>
+
+          <div class="hotel-card hk">
+            <div>
+              <span class="hotel-tier">สบาย–พรีเมียม</span>
+              <div class="hotel-name">Marco Polo Hongkong</div>
+              <div class="hotel-area">📍 Harbour City / TST</div>
+              <div class="hotel-desc">ติดห้าง Harbour City และริมอ่าววิคตอเรีย เดินทางสะดวกมาก เหมาะกับทริปพักผ่อนเต็มที่</div>
+            </div>
+            <div class="hotel-foot">
+              <span class="hotel-price">~8,500–13,000 บ./คืน</span>
+              <a class="food-chip" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Marco+Polo+Hongkong+Hotel">Maps ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hotel-group">
+        <div class="hotel-group-title">🗼 โตเกียว (29 ธ.ค. – 1 ม.ค. · 3 คืน) — แนะนำโซน Ueno ต่อ Skyliner ง่าย</div>
+        <div class="hotel-grid">
+          <div class="hotel-card tyo">
+            <div>
+              <span class="hotel-tier">ประหยัด–กลาง</span>
+              <div class="hotel-name">APA Hotel Ueno Ekimae</div>
+              <div class="hotel-area">📍 Ueno (ใกล้ Skyliner)</div>
+              <div class="hotel-desc">เดินจากสถานี Keisei Ueno แค่ ~5 นาที ของกินรอบโรงแรมเยอะมาก มีออนเซ็นรวมเล็ก ๆ ให้แช่</div>
+            </div>
+            <div class="hotel-foot">
+              <span class="hotel-price">~3,200–5,000 บ./คืน</span>
+              <a class="food-chip" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=APA+Hotel+Ueno+Ekimae+Tokyo">Maps ↗</a>
+            </div>
+          </div>
+
+          <div class="hotel-card tyo">
+            <div>
+              <span class="hotel-tier">กลาง–คุ้มค่า</span>
+              <div class="hotel-name">Dormy Inn Ueno Okachimachi</div>
+              <div class="hotel-area">📍 Ueno / Ameyoko</div>
+              <div class="hotel-desc">มีบ่อแช่น้ำร้อนบนดาดฟ้า และราเม็ง Yonaki Soba ฟรีตอนดึก! ใกล้ตลาด Ameyoko และ JR หลายสาย</div>
+            </div>
+            <div class="hotel-foot">
+              <span class="hotel-price">~4,800–7,200 บ./คืน</span>
+              <a class="food-chip" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Dormy+Inn+Ueno+Okachimachi+Tokyo">Maps ↗</a>
+            </div>
+          </div>
+
+          <div class="hotel-card tyo">
+            <div>
+              <span class="hotel-tier">สบาย–ดีไซน์สวย</span>
+              <div class="hotel-name">Mitsui Garden Hotel Ueno</div>
+              <div class="hotel-area">📍 Ueno Station</div>
+              <div class="hotel-desc">เดินข้ามฝั่งจากสถานี Ueno ได้เลย ห้องพักใหม่ สะอาด กว้างสบาย เหมาะกับลากกระเป๋าใบใหญ่</div>
+            </div>
+            <div class="hotel-foot">
+              <span class="hotel-price">~6,500–9,500 บ./คืน</span>
+              <a class="food-chip" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Mitsui+Garden+Hotel+Ueno+Tokyo">Maps ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hotel-group">
+        <div class="hotel-group-title">❄️ ซัปโปโร (1 – 5 ม.ค. · 4 คืน) — แนะนำใกล้สถานี/ทางเชื่อมใต้ดิน กันหิมะ</div>
+        <div class="hotel-grid">
+          <div class="hotel-card spk">
+            <div>
+              <span class="hotel-tier">คุ้มค่า–เดินไม่ลื่น</span>
+              <div class="hotel-name">Hotel Gracery Sapporo</div>
+              <div class="hotel-area">📍 Sapporo Station (ทางเชื่อมใต้ดิน)</div>
+              <div class="hotel-desc">เชื่อมต่อทางเดินใต้ดินจากสถานี JR ซัปโปโรเลย ไม่ต้องลากกระเป๋าฝ่าหิมะ เช็กอินดึกก็เดินง่าย</div>
+            </div>
+            <div class="hotel-foot">
+              <span class="hotel-price">~3,200–5,200 บ./คืน</span>
+              <a class="food-chip" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Hotel+Gracery+Sapporo">Maps ↗</a>
+            </div>
+          </div>
+
+          <div class="hotel-card spk">
+            <div>
+              <span class="hotel-tier">กลาง–ออนเซ็นดี</span>
+              <div class="hotel-name">Dormy Inn Premium Sapporo</div>
+              <div class="hotel-area">📍 Tanukikoji / Odori</div>
+              <div class="hotel-desc">อยู่กลางถนนช้อปปิ้ง Tanukikoji เดินไป Odori/Susukino ใกล้ มีออนเซ็นและราเม็งฟรีตอนดึก</div>
+            </div>
+            <div class="hotel-foot">
+              <span class="hotel-price">~4,500–7,000 บ./คืน</span>
+              <a class="food-chip" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Dormy+Inn+Premium+Sapporo">Maps ↗</a>
+            </div>
+          </div>
+
+          <div class="hotel-card spk">
+            <div>
+              <span class="hotel-tier">สบาย–พรีเมียม</span>
+              <div class="hotel-name">JR Tower Hotel Nikko Sapporo</div>
+              <div class="hotel-area">📍 บนสถานี JR Sapporo</div>
+              <div class="hotel-desc">ทำเลดีที่สุดของเมือง อยู่ด้านบนสถานีรถไฟไปสนามบิน CTS และ Otaru มีสปา/ออนเซ็นวิวเมือง</div>
+            </div>
+            <div class="hotel-foot">
+              <span class="hotel-price">~7,500–12,000 บ./คืน</span>
+              <a class="food-chip" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=JR+Tower+Hotel+Nikko+Sapporo">Maps ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p style="font-size:0.8rem; color:var(--text-subtle); margin-top:-4px;">*ราคาเป็นช่วงประมาณการต่อห้อง/คืน ช่วงปีใหม่ (26 ธ.ค. – 5 ม.ค.) อาจสูงขึ้นตามความต้องการ แนะนำเช็กราคาจริงและจองล่วงหน้าผ่าน Agoda / Booking / Trip.com</p>
     </section>
 
     <!-- FLIGHTS & CHECKLIST -->

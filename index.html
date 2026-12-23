@@ -611,6 +611,82 @@
       color: var(--text);
     }
 
+    .map-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 18px;
+    }
+
+    .map-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .map-card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .map-svg-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .map-svg-wrap svg {
+      display: block;
+      width: 100%;
+      min-width: 600px;
+      height: auto;
+      font-family: 'Noto Sans Thai', 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .route-links {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    @media (max-width: 640px) {
+      .route-links { grid-template-columns: 1fr; }
+    }
+
+    .route-btn {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 0.84rem;
+      transition: all 0.15s ease;
+    }
+
+    .route-btn:hover {
+      background: var(--text);
+      color: #fff;
+      border-color: var(--text);
+    }
+
+    .route-btn span.meta {
+      font-size: 0.76rem;
+      opacity: 0.75;
+      white-space: nowrap;
+    }
+
     .hidden { display: none !important; }
 
     .footer {
@@ -642,6 +718,7 @@
     <!-- Sticky Filter Tabs -->
     <nav class="tabs-wrap" aria-label="เลือกดูตามเมือง">
       <button class="tab-btn active" data-tab="all">ทั้งหมด</button>
+      <button class="tab-btn" data-tab="map">🗺️ แผนที่รถไฟ JR</button>
       <button class="tab-btn" data-tab="hk">🇭🇰 ฮ่องกง</button>
       <button class="tab-btn" data-tab="tyo">🗼 โตเกียว</button>
       <button class="tab-btn" data-tab="spk">❄️ ซัปโปโร</button>
@@ -688,6 +765,221 @@
       </div>
     </div>
 
+    <!-- JR & TRANSIT MAP -->
+    <section data-city="map">
+      <h2 class="section-title"><span class="section-dot dot-dark"></span>แผนที่เส้นทางรถไฟ JR &amp; รถไฟหลัก (กดปุ่มเพื่อเปิดเส้นทางจริงบน Google Maps)</h2>
+
+      <!-- Hokkaido / Sapporo JR Map -->
+      <div class="map-card">
+        <div class="map-card-head">
+          <div class="map-card-title">❄️ ฮอกไกโด / ซัปโปโร — สาย JR Hokkaido &amp; Subway</div>
+          <span class="temp-badge">บัตร: Suica / Kitaca</span>
+        </div>
+        <div class="map-svg-wrap">
+          <svg viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="แผนผังรถไฟ JR Hokkaido">
+            <!-- Lines -->
+            <!-- Otaru (Hakodate Line) -->
+            <line x1="95" y1="110" x2="360" y2="110" stroke="#e11d48" stroke-width="6" stroke-linecap="round"/>
+            <!-- CTS Rapid Airport -->
+            <line x1="360" y1="110" x2="665" y2="110" stroke="#0284c7" stroke-width="6" stroke-linecap="round"/>
+            <!-- Asahikawa -->
+            <line x1="360" y1="110" x2="480" y2="42" stroke="#16a34a" stroke-width="5" stroke-linecap="round"/>
+            <line x1="480" y1="42" x2="665" y2="42" stroke="#16a34a" stroke-width="5" stroke-linecap="round"/>
+            <!-- Noboribetsu -->
+            <line x1="360" y1="110" x2="480" y2="185" stroke="#f97316" stroke-width="5" stroke-linecap="round"/>
+            <line x1="480" y1="185" x2="665" y2="185" stroke="#f97316" stroke-width="5" stroke-linecap="round"/>
+            <!-- Subway Namboku -->
+            <line x1="360" y1="110" x2="215" y2="185" stroke="#475569" stroke-width="4" stroke-dasharray="6 5" stroke-linecap="round"/>
+
+            <!-- Line Labels -->
+            <text x="225" y="96" font-size="11" font-weight="600" fill="#be123c" text-anchor="middle">JR Hakodate Line (35–45 นาที)</text>
+            <text x="515" y="96" font-size="11" font-weight="600" fill="#0369a1" text-anchor="middle">JR Rapid Airport (33–39 นาที · ¥1,230)</text>
+            <text x="572" y="30" font-size="11" font-weight="600" fill="#15803d" text-anchor="middle">JR Lilac / Kamui (~1 ชม. 25 นาที)</text>
+            <text x="572" y="173" font-size="11" font-weight="600" fill="#c2410c" text-anchor="middle">JR Hokuto / Suzuran (~1 ชม. 15 นาที)</text>
+            <text x="260" y="168" font-size="10.5" font-weight="600" fill="#475569" text-anchor="middle">Subway / ทางใต้ดิน Chi-Ka-Ho</text>
+
+            <!-- Stations -->
+            <!-- Otaru -->
+            <circle cx="95" cy="110" r="10" fill="#fff" stroke="#e11d48" stroke-width="4"/>
+            <text x="95" y="138" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">Otaru</text>
+            <text x="95" y="154" font-size="10.5" fill="#64748b" text-anchor="middle">คลองโอตารุ / LeTAO (3 ม.ค.)</text>
+
+            <!-- Sapporo Hub -->
+            <circle cx="360" cy="110" r="14" fill="#0f172a" stroke="#fff" stroke-width="4"/>
+            <text x="360" y="82" font-size="14" font-weight="800" fill="#0f172a" text-anchor="middle">JR Sapporo</text>
+            <text x="360" y="140" font-size="10.5" fill="#475569" text-anchor="middle">ศูนย์กลางเปลี่ยนสาย / ที่พัก</text>
+
+            <!-- CTS -->
+            <circle cx="665" cy="110" r="11" fill="#0284c7" stroke="#fff" stroke-width="3"/>
+            <text x="665" y="138" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">CTS Airport</text>
+            <text x="665" y="154" font-size="10.5" fill="#0369a1" font-weight="600" text-anchor="middle">รอบสุดท้าย 23:21 น.</text>
+
+            <!-- Asahikawa -->
+            <circle cx="665" cy="42" r="9" fill="#fff" stroke="#16a34a" stroke-width="4"/>
+            <text x="665" y="69" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">Asahikawa</text>
+            <text x="665" y="83" font-size="10" fill="#64748b" text-anchor="middle">สวนสัตว์เพนกวิน (ตัวเลือก B)</text>
+
+            <!-- Noboribetsu -->
+            <circle cx="665" cy="185" r="9" fill="#fff" stroke="#f97316" stroke-width="4"/>
+            <text x="665" y="212" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">Noboribetsu</text>
+            <text x="665" y="226" font-size="10" fill="#64748b" text-anchor="middle">ออนเซ็น / Jigokudani (ตัวเลือก A)</text>
+
+            <!-- Odori / Susukino -->
+            <circle cx="215" cy="185" r="8" fill="#fff" stroke="#475569" stroke-width="3"/>
+            <text x="215" y="211" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">Odori / Susukino</text>
+            <text x="215" y="226" font-size="10" fill="#64748b" text-anchor="middle">Tanukikoji / ไฟประดับ / ราเม็ง</text>
+          </svg>
+        </div>
+        <div class="route-links">
+          <a class="route-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=New+Chitose+Airport+Station&destination=Sapporo+Station&travelmode=transit">
+            <span>🚆 CTS → JR Sapporo</span><span class="meta">33–39 นาที ↗</span>
+          </a>
+          <a class="route-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=Sapporo+Station&destination=Otaru+Station&travelmode=transit">
+            <span>🚆 Sapporo → Otaru</span><span class="meta">35–45 นาที ↗</span>
+          </a>
+          <a class="route-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=Sapporo+Station&destination=Noboribetsu+Station&travelmode=transit">
+            <span>🚆 Sapporo → Noboribetsu</span><span class="meta">~1 ชม. 15 นาที ↗</span>
+          </a>
+          <a class="route-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=Sapporo+Station&destination=Asahikawa+Station&travelmode=transit">
+            <span>🚆 Sapporo → Asahikawa</span><span class="meta">~1 ชม. 25 นาที ↗</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Tokyo JR Map -->
+      <div class="map-card">
+        <div class="map-card-head">
+          <div class="map-card-title">🗼 โตเกียว — สาย JR Yamanote &amp; รถไฟสนามบิน (NRT / HND)</div>
+          <span class="temp-badge">บัตร: Suica / Pasmo</span>
+        </div>
+        <div class="map-svg-wrap">
+          <svg viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="แผนผังรถไฟโตเกียว JR">
+            <!-- Yamanote Loop (rounded rect) -->
+            <rect x="200" y="55" width="320" height="140" rx="48" fill="none" stroke="#84cc16" stroke-width="6"/>
+            <text x="360" y="129" font-size="12" font-weight="700" fill="#4d7c0f" text-anchor="middle">JR Yamanote Line</text>
+            <text x="360" y="146" font-size="10.5" fill="#64748b" text-anchor="middle">(สายวงกลมรอบโตเกียว)</text>
+
+            <!-- NRT Skyliner to Ueno -->
+            <line x1="520" y1="68" x2="670" y2="68" stroke="#1d4ed8" stroke-width="5" stroke-linecap="round"/>
+            <text x="605" y="55" font-size="10.5" font-weight="600" fill="#1d4ed8" text-anchor="middle">Skyliner (41 นาที)</text>
+
+            <!-- N'EX to Tokyo -->
+            <line x1="520" y1="125" x2="670" y2="90" stroke="#dc2626" stroke-width="3.5" stroke-dasharray="6 4" stroke-linecap="round"/>
+            <text x="615" y="126" font-size="10" font-weight="600" fill="#b91c1c" text-anchor="middle">JR N'EX (~60 นาที)</text>
+
+            <!-- Asakusa branch from Ueno -->
+            <line x1="255" y1="55" x2="115" y2="55" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>
+            <text x="175" y="42" font-size="10.5" font-weight="600" fill="#b45309" text-anchor="middle">Ginza Line (5 นาที)</text>
+
+            <!-- HND branch from Tokyo/Hamamatsucho -->
+            <line x1="485" y1="195" x2="665" y2="195" stroke="#0891b2" stroke-width="5" stroke-linecap="round"/>
+            <text x="580" y="218" font-size="10.5" font-weight="600" fill="#0e7490" text-anchor="middle">Monorail / Keikyu (20–30 นาที)</text>
+
+            <!-- Stations on Yamanote -->
+            <circle cx="385" cy="55" r="9" fill="#0f172a" stroke="#fff" stroke-width="3"/>
+            <text x="385" y="34" font-size="12.5" font-weight="800" fill="#0f172a" text-anchor="middle">Ueno (ที่พัก)</text>
+
+            <circle cx="515" cy="115" r="8" fill="#fff" stroke="#65a30d" stroke-width="3.5"/>
+            <text x="480" y="119" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="end">Tokyo</text>
+
+            <circle cx="205" cy="100" r="8" fill="#fff" stroke="#65a30d" stroke-width="3.5"/>
+            <text x="190" y="104" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="end">Shinjuku</text>
+
+            <circle cx="205" cy="155" r="8" fill="#fff" stroke="#65a30d" stroke-width="3.5"/>
+            <text x="190" y="159" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="end">Harajuku</text>
+
+            <circle cx="305" cy="195" r="9" fill="#fff" stroke="#65a30d" stroke-width="3.5"/>
+            <text x="305" y="220" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">Shibuya</text>
+
+            <!-- External stations -->
+            <circle cx="670" cy="78" r="11" fill="#1d4ed8" stroke="#fff" stroke-width="3"/>
+            <text x="670" y="108" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">NRT Airport</text>
+
+            <circle cx="105" cy="55" r="9" fill="#fff" stroke="#f59e0b" stroke-width="4"/>
+            <text x="105" y="79" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">Asakusa</text>
+
+            <circle cx="670" cy="195" r="10" fill="#0891b2" stroke="#fff" stroke-width="3"/>
+            <text x="670" y="175" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">HND Airport</text>
+          </svg>
+        </div>
+        <div class="route-links">
+          <a class="route-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=Narita+Airport+Terminal+1+Station&destination=Ueno+Station&travelmode=transit">
+            <span>🚄 NRT → Ueno (Skyliner)</span><span class="meta">41 นาที ↗</span>
+          </a>
+          <a class="route-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=Ueno+Station&destination=Asakusa+Station&travelmode=transit">
+            <span>🚇 Ueno → Asakusa (Sensoji)</span><span class="meta">~10 นาที ↗</span>
+          </a>
+          <a class="route-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=Ueno+Station&destination=Shibuya+Station&travelmode=transit">
+            <span>🚆 Ueno → Shibuya (JR)</span><span class="meta">~30 นาที ↗</span>
+          </a>
+          <a class="route-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=Ueno+Station&destination=Haneda+Airport+Terminal+1+Station&travelmode=transit">
+            <span>🚆 Ueno → HND Airport</span><span class="meta">~35 นาที ↗</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Hong Kong MTR & Disneyland Map -->
+      <div class="map-card">
+        <div class="map-card-head">
+          <div class="map-card-title">🇭🇰 ฮ่องกง — สาย MTR, Ngong Ping &amp; Disneyland</div>
+          <span class="temp-badge">บัตร: Octopus Card</span>
+        </div>
+        <div class="map-svg-wrap">
+          <svg viewBox="0 0 760 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="แผนผังรถไฟฮ่องกง MTR">
+            <!-- Tung Chung Line -->
+            <line x1="95" y1="70" x2="540" y2="70" stroke="#f97316" stroke-width="6" stroke-linecap="round"/>
+            <!-- Disneyland branch -->
+            <line x1="275" y1="70" x2="275" y2="145" stroke="#ec4899" stroke-width="5" stroke-linecap="round"/>
+            <!-- Airport Express -->
+            <line x1="150" y1="30" x2="540" y2="70" stroke="#0d9488" stroke-width="3.5" stroke-dasharray="6 4" stroke-linecap="round"/>
+            <!-- Tsuen Wan Line -->
+            <line x1="540" y1="70" x2="665" y2="70" stroke="#e11d48" stroke-width="6" stroke-linecap="round"/>
+
+            <!-- Labels -->
+            <text x="345" y="55" font-size="10.5" font-weight="600" fill="#c2410c" text-anchor="middle">MTR Tung Chung Line</text>
+            <text x="355" y="128" font-size="10.5" font-weight="600" fill="#be185d" text-anchor="middle">Disneyland Resort Line (6 นาที)</text>
+            <text x="350" y="25" font-size="10.5" font-weight="600" fill="#0f766e" text-anchor="middle">Airport Express (~22 นาที)</text>
+
+            <!-- Stations -->
+            <circle cx="95" cy="70" r="9" fill="#fff" stroke="#f97316" stroke-width="4"/>
+            <text x="95" y="96" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">Tung Chung</text>
+            <text x="95" y="112" font-size="10" fill="#64748b" text-anchor="middle">Ngong Ping 360 (27 ธ.ค.)</text>
+
+            <circle cx="150" cy="30" r="8" fill="#0d9488" stroke="#fff" stroke-width="2.5"/>
+            <text x="112" y="34" font-size="11" font-weight="700" fill="#0f172a" text-anchor="end">HKG Airport</text>
+
+            <circle cx="275" cy="70" r="9" fill="#fff" stroke="#ec4899" stroke-width="4"/>
+            <text x="275" y="52" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">Sunny Bay</text>
+
+            <circle cx="275" cy="145" r="10" fill="#ec4899" stroke="#fff" stroke-width="3"/>
+            <text x="275" y="172" font-size="12" font-weight="700" fill="#be185d" text-anchor="middle">🏰 Disneyland (28 ธ.ค.)</text>
+
+            <circle cx="540" cy="70" r="10" fill="#0f172a" stroke="#fff" stroke-width="3"/>
+            <text x="540" y="98" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">Kowloon / TST</text>
+            <text x="540" y="114" font-size="10" fill="#64748b" text-anchor="middle">ที่พัก / Avenue of Stars</text>
+
+            <circle cx="665" cy="70" r="9" fill="#fff" stroke="#e11d48" stroke-width="4"/>
+            <text x="665" y="98" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">Central / Peak</text>
+            <text x="665" y="114" font-size="10" fill="#64748b" text-anchor="middle">Bakehouse / Star Ferry</text>
+          </svg>
+        </div>
+        <div class="route-links">
+          <a class="route-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=Hong+Kong+International+Airport&destination=Tsim+Sha+Tsui+Station&travelmode=transit">
+            <span>🚆 HKG → Tsim Sha Tsui</span><span class="meta">~30–45 นาที ↗</span>
+          </a>
+          <a class="route-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=Tsim+Sha+Tsui+Station&destination=Hong+Kong+Disneyland+Resort&travelmode=transit">
+            <span>🏰 TST → Disneyland (28 ธ.ค.)</span><span class="meta">~35 นาที ↗</span>
+          </a>
+          <a class="route-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=Tsim+Sha+Tsui+Station&destination=Tung+Chung+Station&travelmode=transit">
+            <span>🚠 TST → Tung Chung (นองปิง)</span><span class="meta">~35 นาที ↗</span>
+          </a>
+          <a class="route-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=Tsim+Sha+Tsui+Station&destination=Victoria+Peak+Hong+Kong&travelmode=transit">
+            <span>🚋 TST → Victoria Peak</span><span class="meta">~30 นาที ↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
     <!-- HONG KONG -->
     <section data-city="hk">
       <h2 class="section-title"><span class="section-dot dot-hk"></span>ช่วงที่ 1: ฮ่องกง (26 – 29 ธ.ค. 2569)</h2>
@@ -719,20 +1011,20 @@
         <div class="day-header">
           <div class="day-title-group">
             <span class="day-date hk">27 ธ.ค.</span>
-            <h3 class="day-title">ไหว้พระนองปิง &amp; ช้อปเอาท์เล็ต</h3>
+            <h3 class="day-title">นองปิง · Central &amp; Victoria Peak</h3>
           </div>
           <span class="stay-tag">พัก: ฮ่องกง (คืนที่ 2)</span>
         </div>
         <div class="timeline">
-          <div class="slot"><div class="slot-label">เช้า–เที่ยง</div><div class="slot-content">นั่ง MTR ลง Tung Chung → ขึ้นกระเช้า <strong>Ngong Ping 360</strong> ไหว้พระใหญ่ <strong>Tian Tan Buddha</strong> และเดินหมู่บ้านนองปิง</div></div>
-          <div class="slot"><div class="slot-label">บ่าย</div><div class="slot-content">ลงมาช้อปปิ้งที่ <strong>Citygate Outlets</strong></div></div>
-          <div class="slot"><div class="slot-label">เย็น</div><div class="slot-content">กลับเข้าเมืองไปเดินตลาดกลางคืน <strong>Temple Street Night Market</strong></div></div>
+          <div class="slot"><div class="slot-label">เช้า–เที่ยง</div><div class="slot-content">นั่ง MTR ลง Tung Chung → กระเช้า <strong>Ngong Ping 360</strong> ไหว้พระใหญ่ <strong>Tian Tan Buddha</strong> → แวะ <strong>Citygate Outlets</strong></div></div>
+          <div class="slot"><div class="slot-label">บ่าย–เย็น</div><div class="slot-content">ข้ามไปฝั่งเกาะ เดิน <strong>Central / Tai Kwun</strong> → ขึ้น <strong>Victoria Peak (Peak Tram)</strong> ชมวิวเมือง → นั่ง <strong>Star Ferry</strong> กลับเกาลูน</div></div>
         </div>
         <div class="meta-row">
           <div class="food-list">
             <span class="food-label">🍜 ร้านแนะนำ:</span>
-            <a class="food-chip" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Kam's+Roast+Goose+Hong+Kong">Kam's Roast Goose (ห่านย่าง) ↗</a>
-            <a class="food-chip" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Tsim+Chai+Kee+Noodle+Central+Hong+Kong">Tsim Chai Kee (เกี๊ยวกุ้ง) ↗</a>
+            <a class="food-chip" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Bakehouse+Hong+Kong">Bakehouse (ทาร์ตไข่) ↗</a>
+            <a class="food-chip" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Yat+Lok+Central+Hong+Kong">Yat Lok (ห่านย่าง) ↗</a>
+            <a class="food-chip" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Tsim+Chai+Kee+Noodle+Central+Hong+Kong">Tsim Chai Kee ↗</a>
           </div>
         </div>
       </article>
@@ -741,22 +1033,17 @@
         <div class="day-header">
           <div class="day-title-group">
             <span class="day-date hk">28 ธ.ค.</span>
-            <h3 class="day-title">ฝั่งเกาะฮ่องกง &amp; Victoria Peak</h3>
+            <h3 class="day-title">🏰 Hong Kong Disneyland (วันจันทร์ · เต็มวัน)</h3>
           </div>
-          <span class="stay-tag">พัก: ฮ่องกง (คืนที่ 3)</span>
+          <span class="stay-tag">MTR Sunny Bay → Resort Line</span>
         </div>
         <div class="timeline">
-          <div class="slot"><div class="slot-label">เช้า</div><div class="slot-content">ขึ้น <strong>Victoria Peak (Peak Tram)</strong> ชมวิวเมือง → ลงมาเดิน <strong>Tai Kwun / SOHO / Central</strong></div></div>
-          <div class="slot"><div class="slot-label">บ่าย</div><div class="slot-content">ไหว้พระ <strong>วัดหมั่นโหมว (Man Mo Temple)</strong> → นั่งรถราง <strong>Ding Ding</strong> ไปย่าน <strong>Causeway Bay</strong></div></div>
-          <div class="slot"><div class="slot-label">เย็น</div><div class="slot-content">นั่งเรือข้ามฟาก <strong>Star Ferry</strong> ชมวิวกลับฝั่งเกาลูน</div></div>
+          <div class="slot"><div class="slot-label">เช้า (09:30)</div><div class="slot-content">ไปถึงก่อนสวนเปิด → รีบเข้าโซน <strong>World of Frozen</strong> (Frozen Ever After, Wandering Oaken's) ก่อนคิวยาว</div></div>
+          <div class="slot"><div class="slot-label">บ่าย</div><div class="slot-content"><strong>Mystic Manor</strong>, <strong>Big Grizzly Mountain</strong>, <strong>Iron Man / Ant-Man</strong> และชมโชว์ในสวน</div></div>
+          <div class="slot"><div class="slot-label">ค่ำ (~20:00)</div><div class="slot-content">ชมโชว์พลุ &amp; แสงสีเสียงหน้าปราสาท <strong>Momentous</strong> (จับจองจุดหน้าปราสาทล่วงหน้า ~45–60 นาที)</div></div>
         </div>
         <div class="meta-row">
-          <div class="food-list">
-            <span class="food-label">🍜 ร้านแนะนำ:</span>
-            <a class="food-chip" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Bakehouse+Hong+Kong">Bakehouse (ทาร์ตไข่) ↗</a>
-            <a class="food-chip" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Mak's+Noodle+Central+Hong+Kong">Mak's Noodle ↗</a>
-            <a class="food-chip" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Yat+Lok+Central+Hong+Kong">Yat Lok (ห่านย่าง) ↗</a>
-          </div>
+          <div class="transit-note">🚇 <strong>การเดินทาง:</strong> MTR Tung Chung Line → ลง <strong>Sunny Bay</strong> → ต่อ <strong>Disneyland Resort Line</strong> (~30–35 นาทีจากเกาลูน) · ลงแอป <strong>Hong Kong Disneyland</strong> เช็กเวลาคิวสด</div>
         </div>
       </article>
 
